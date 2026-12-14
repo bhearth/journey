@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Earth 101: Simple Guide to Life on Earth</title>
+  <style>
+    /* =========================================================================
+       EARTH 101: CALM WARM DAYLIGHT DESIGN SYSTEM (320px - 480px POCKET BOOKLET)
+       ========================================================================= */
+    :root {
+      --bg: #FAF8F5;
+      --card: #FFFFFF;
+      --border: #E5E0D8;
+      --ink: #1E2421;
+      --muted: #525C56;
+      --primary: #2A6F4E;
+      --primary-light: #E8F3EC;
+      --accent: #C6862A;
+      --accent-light: #FDF4E7;
+      --warn: #B84A39;
+      --warn-light: #FCECE9;
+      --radius: 16px;
+      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    /* Strict clean word wrapping everywhere */
+    h1, h2, h3, p, span, div, button, label, li {
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+      max-width: 100%;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      background: transparent;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      min-height: 48px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    button:active {
+      transform: scale(0.98);
+    }
+
+    /* =========================================================================
+       ACCESSIBILITY MODES: PICTURE MODE & BIG/BOLD HIGH-CONTRAST MODE
+       ========================================================================= */
+    body.mode-picture .long-text {
+      display: none !important;
+    }
+    body.mode-picture .pic-only {
+      display: block !important;
+    }
+    .pic-only {
+      display: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+
+    body.mode-bold {
+      --bg: #FFFFFF;
+      --card: #FFFFFF;
+      --border: #000000;
+      --ink: #000000;
+      --muted: #111111;
+      --primary: #000000;
+      --primary-light: #EAEAEA;
+      --accent: #000000;
+      --accent-light: #F2F2F2;
+      --warn: #000000;
+      --warn-light: #E6E6E6;
+      font-size: 19px;
+      font-weight: 600;
+    }
+    body.mode-bold .card,
+    body.mode-bold .top-bar,
+    body.mode-bold button {
+      border-width: 2.5px !important;
+    }
+    body.mode-bold .btn-primary {
+      background: #000000 !important;
+      color: #FFFFFF !important;
+    }
+
+    /* =========================================================================
+       TOP BAR (SINGLE COMPACT STICKY ROW, MAX 52px TALL)
+       ========================================================================= */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+      height: 52px;
+      background: var(--card);
+      border-bottom: 1.5px solid var(--border);
+      display: flex;
+      justify-content: center;
+    }
+    .top-bar-inner {
+      width: 100%;
+      max-width: 480px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand-btn {
+      min-height: 40px;
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .icon-toggle {
+      min-height: 38px;
+      min-width: 42px;
+      padding: 4px 8px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-toggle.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    /* =========================================================================
+       POCKET BOOKLET SHELL & CARDS
+       ========================================================================= */
+    .container {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px 14px 40px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-header {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .step-kicker {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 700;
+      border-radius: 14px;
+      padding: 12px 16px;
+      text-align: center;
+    }
+    .btn-outline {
+      background: var(--card);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      font-weight: 700;
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .btn-accent {
+      background: var(--accent-light);
+      color: var(--ink);
+      border: 1.5px solid var(--accent);
+      font-weight: 700;
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    /* Home Path List */
+    .path-card {
+      width: 100%;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+    .path-card.visited {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .path-icon {
+      font-size: 1.7rem;
+      flex-shrink: 0;
+      width: 38px;
+      text-align: center;
+    }
+    .path-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .path-title {
+      font-weight: 800;
+      color: var(--ink);
+      font-size: 1rem;
+    }
+    .path-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .path-check {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Bottom Step Pager */
+    .step-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    /* Grids & Pills */
+    .pill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .pill-btn {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-align: center;
+    }
+    .pill-btn.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .pill-emoji {
+      font-size: 1.5rem;
+      line-height: 1.1;
+    }
+
+    /* Step 1 Story Deck */
+    .deck-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      min-height: 220px;
+      justify-content: center;
+    }
+    .deck-big-icon {
+      font-size: 3rem;
+      line-height: 1.1;
+    }
+    .flow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--primary);
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      width: 100%;
+    }
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+    .dot.active {
+      background: var(--primary);
+      transform: scale(1.2);
+    }
+
+    /* Step 2 Result List */
+    .result-box {
+      background: var(--primary-light);
+      border: 1.5px solid var(--primary);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .result-item {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border: 1px solid var(--border);
+    }
+    .result-item-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    /* Step 3 SVG & Flip Cards */
+    .svg-wrap {
+      width: 100%;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 8px;
+    }
+    .tip-banner {
+      background: var(--accent-light);
+      border: 1.5px solid var(--accent);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 0.95rem;
+    }
+    .flip-card {
+      width: 100%;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .flip-card.flipped {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    /* Step 4 Choice Cards & Slider */
+    .choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .choice-btn {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-align: center;
+    }
+    .choice-btn.picked-warn {
+      background: var(--warn-light);
+      border-color: var(--warn);
+      color: var(--warn);
+    }
+    .choice-btn.picked-good {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .feedback-badge {
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .feedback-warn {
+      background: var(--warn-light);
+      color: var(--warn);
+      border: 1px solid var(--warn);
+    }
+    .feedback-good {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 36px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      gap: 8px;
+    }
+    .meter-box {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Step 5 Switches & Chain Grid */
+    .switch-btn {
+      width: 100%;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      font-weight: 700;
+    }
+    .switch-btn.healed {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .chain-box {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      min-height: 76px;
+      align-items: center;
+    }
+    .person-dot {
+      font-size: 1.6rem;
+      line-height: 1;
+      animation: popIn 0.2s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.6); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SINGLE COMPACT STICKY TOP BAR (MAX 52px TALL) -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <button class="brand-btn" onclick="goScreen(0)" aria-label="Go to Home Screen">
+        <span>🌍</span> <span>Earth 101</span>
+      </button>
+      <div class="top-controls" role="group" aria-label="Reading Tools">
+        <button id="btn-voice" class="icon-toggle" onclick="toggleVoice()" aria-label="Voice Read Aloud" title="Read Aloud">🔊</button>
+        <button id="btn-picture" class="icon-toggle" onclick="togglePicture()" aria-label="Picture Mode" title="Picture Mode">👁️</button>
+        <button id="btn-bold" class="icon-toggle" onclick="toggleBold()" aria-label="Big and Bold Mode" title="Big & Bold">Aa</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN POCKET BOOKLET CONTENT -->
+  <main id="app" class="container"></main>
+
+  <script>
+    /* =========================================================================
+       EARTH 101: SIMPLE STATE, LOCAL STORAGE, AUDIO & SPEECH
+       ========================================================================= */
+    const STORAGE_KEY = 'earth101_simple_v1';
+    let audioCtx = null;
+    let isSpeaking = false;
+
+    const DEFAULT_STATE = {
+      screen: 0, // 0 = Home, 1..5 = Steps
+      visited: [],
+      pictureMode: false,
+      boldMode: false,
+      storyCard: 0,
+      needWho: 'Adult',
+      needWhat: 'Body Care',
+      homeOn: ['sun', 'food'],
+      homeTip: 'Tap any button below to light up a healthy day.',
+      earlyFlipped: [],
+      extraChoice: {},
+      techSlider: 70,
+      healedSwitches: [],
+      chainStep: 0 // 0=1, 1=2, 2=4, 3=8, 4=16, 5=Everyone
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(saved));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    /* Gentle optional Web Audio chime */
+    function playChime(freq = 523.25) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.36);
+      } catch (e) {}
+    }
+
+    /* Web Speech API Read-Aloud */
+    function stopVoice() {
+      try {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      } catch (e) {}
+      isSpeaking = false;
+      updateTopBar();
+    }
+
+    function toggleVoice() {
+      if (isSpeaking) {
+        stopVoice();
+        return;
+      }
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const text = document.getElementById('app').innerText.replace(/\s+/g, ' ').trim();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.rate = 0.92;
+        utter.onend = () => { isSpeaking = false; updateTopBar(); };
+        utter.onerror = () => { isSpeaking = false; updateTopBar(); };
+        isSpeaking = true;
+        updateTopBar();
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function togglePicture() {
+      state.pictureMode = !state.pictureMode;
+      saveState();
+      applyModes();
+    }
+
+    function toggleBold() {
+      state.boldMode = !state.boldMode;
+      saveState();
+      applyModes();
+    }
+
+    function applyModes() {
+      document.body.classList.toggle('mode-picture', state.pictureMode);
+      document.body.classList.toggle('mode-bold', state.boldMode);
+      updateTopBar();
+    }
+
+    function updateTopBar() {
+      document.getElementById('btn-voice').classList.toggle('active', isSpeaking);
+      document.getElementById('btn-picture').classList.toggle('active', state.pictureMode);
+      document.getElementById('btn-bold').classList.toggle('active', state.boldMode);
+    }
+
+    function goScreen(num) {
+      stopVoice();
+      state.screen = num;
+      if (num >= 1 && num <= 5 && !state.visited.includes(num)) {
+        state.visited.push(num);
+      }
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       HOME SCREEN
+       ========================================================================= */
+    const STEPS_META = [
+      { id: 1, ic: '📖', title: 'Step 1: The Story', sub: 'Why humans feel lost' },
+      { id: 2, ic: '🧭', title: 'Step 2: Your Needs', sub: 'What helps right now' },
+      { id: 3, ic: '🏡', title: 'Step 3: Body & Home', sub: 'Sun, fresh food, play, rest' },
+      { id: 4, ic: '❤️', title: 'Step 4: Mind & Tech', sub: 'Fear, greed, and smart tools' },
+      { id: 5, ic: '🤝', title: 'Step 5: Care & Share', sub: 'Heal, help, and pass it on' }
+    ];
+
+    function renderHome() {
+      return `
+        <section class="card" style="text-align:center; padding:20px 16px;">
+          <div style="font-size:2.6rem; line-height:1;">🌍</div>
+          <h1>Welcome to Earth</h1>
+          <p class="long-text">A simple 5-step guide to live well, stay calm, and care for each other.</p>
+          <p class="pic-only">5 Simple Steps</p>
+        </section>
+
+        <section style="display:flex; flex-direction:column; gap:10px;">
+          ${STEPS_META.map(s => {
+            const done = state.visited.includes(s.id);
+            return `
+              <button class="path-card ${done ? 'visited' : ''}" onclick="goScreen(${s.id})">
+                <span class="path-icon">${s.ic}</span>
+                <span class="path-info">
+                  <span class="path-title">${s.title}</span>
+                  <span class="path-sub long-text">${s.sub}</span>
+                </span>
+                <span class="path-check">${done ? '✓' : '›'}</span>
+              </button>
+            `;
+          }).join('')}
+        </section>
+
+        <button class="btn-primary" onclick="goScreen(1)">Start Step 1 →</button>
+      `;
+    }
+
+    /* =========================================================================
+       STEP 1: 📖 THE STORY (4-CARD VISUAL DECK)
+       ========================================================================= */
+    const STORY_CARDS = [
+      {
+        ic: '🔵',
+        title: 'The Tiny Blue Dot',
+        pic: '🚀 69 KB • 116 Pictures',
+        text: 'Voyager left Earth with tiny memory (69 KB) and 116 simple pictures to explain human life simply.'
+      },
+      {
+        ic: '🗺️',
+        title: 'How 116 Pictures Explained Everything',
+        pic: '🧬 → 👨‍👩‍👧 → 🌍 → 🏡 → 🛠️',
+        flow: '🧬 Body → 👨‍👩‍👧 Family → 🌍 Earth → 🏡 Home → 🛠️ Tools',
+        text: 'It started with the human body, then family, our planet, our homes, and the simple tools we share.'
+      },
+      {
+        ic: '📱',
+        title: 'Why People Feel Like Aliens',
+        pic: '📱 Too Much Noise → 😟 Lost',
+        text: 'Too many products, screens, and chasing fake status make us forget our body, children, elders, and neighbors.'
+      },
+      {
+        ic: '🌿',
+        title: 'What Real Success Is',
+        pic: '❤️ Health + Kindness + No Harm',
+        text: 'Not showing off. Real success is a healthy body, fresh food, kindness to the weak, and doing no harm.'
+      }
+    ];
+
+    function renderStep1() {
+      const idx = state.storyCard;
+      const card = STORY_CARDS[idx];
+      return `
+        <div class="step-header">
+          <span class="step-kicker">Step 1 of 5</span>
+          <h1>📖 The Story</h1>
+        </div>
+
+        <section class="card">
+          <div class="deck-card">
+            <div class="deck-big-icon">${card.ic}</div>
+            <h2>${card.title}</h2>
+            ${card.flow ? `<div class="flow-row">${card.flow}</div>` : ''}
+            <p class="long-text">${card.text}</p>
+            <p class="pic-only">${card.pic}</p>
+          </div>
+
+          <div class="deck-controls">
+            <button class="btn-outline" style="min-width:86px;" onclick="moveStory(-1)" ${idx === 0 ? 'disabled style="opacity:0.45;"' : ''}>← Prev</button>
+            <div class="dots" aria-label="Card ${idx + 1} of 4">
+              ${STORY_CARDS.map((_, i) => `<span class="dot ${i === idx ? 'active' : ''}"></span>`).join('')}
+            </div>
+            <button class="btn-outline" style="min-width:86px;" onclick="moveStory(1)" ${idx === 3 ? 'disabled style="opacity:0.45;"' : ''}>Next →</button>
+          </div>
+        </section>
+
+        <nav class="step-nav">
+          <button class="btn-outline" onclick="goScreen(0)">← Back</button>
+          <button class="btn-primary" onclick="goScreen(2)">Next →</button>
+        </nav>
+      `;
+    }
+
+    function moveStory(dir) {
+      const next = state.storyCard + dir;
+      if (next >= 0 && next < STORY_CARDS.length) {
+        state.storyCard = next;
+        saveState();
+        render();
+      }
+    }
+
+    /* =========================================================================
+       STEP 2: 🧭 YOUR NEEDS (2-TAP SIMPLE HELPER)
+       ========================================================================= */
+    const WHO_OPTS = [
+      { id: 'Child', ic: '👶', lbl: 'Child' },
+      { id: 'Teen', ic: '🧑', lbl: 'Teen' },
+      { id: 'Adult', ic: '👤', lbl: 'Adult' },
+      { id: 'Elder', ic: '👴', lbl: 'Elder' },
+      { id: 'Sick / Disabled', ic: '♿', lbl: 'Sick / Disabled' }
+    ];
+
+    const WHAT_OPTS = [
+      { id: 'Body Care', ic: '🩹', lbl: 'Body Care' },
+      { id: 'Food & Rest', ic: '🥗', lbl: 'Food & Rest' },
+      { id: 'Calm Mind', ic: '💛', lbl: 'Calm Mind' },
+      { id: 'Direction', ic: '🧭', lbl: 'Direction' },
+      { id: 'Community', ic: '🤝', lbl: 'Community' }
+    ];
+
+    function getTailoredSteps(who, what) {
+      const firstByWho = {
+        'Child': { ic: '☀️', pic: 'Sun & Play', txt: 'Give the child open sunlight, safe play, and patient listening.' },
+        'Teen': { ic: '🛠️', pic: 'Real Skill', txt: 'Give the teen a real hands-on task and a calm, trusted mentor.' },
+        'Adult': { ic: '💧', pic: 'Water & Pause', txt: 'Pause for 5 minutes, drink clean water, and step into fresh air.' },
+        'Elder': { ic: '🪑', pic: 'Safe & Warm', txt: 'Check that the elder is warm, hydrated, and has a safe place to sit.' },
+        'Sick / Disabled': { ic: '♿', pic: 'Gentle Comfort', txt: 'Make the space easy to reach, quiet, and free from rush or pressure.' }
+      };
+      const secondByWhat = {
+        'Body Care': { ic: '🩹', pic: 'Gentle Move', txt: 'Stretch gently, wash with clean water, and tend to any small pain early.' },
+        'Food & Rest': { ic: '🍉', pic: 'Fresh Food', txt: 'Eat one simple, fresh plant meal and protect a quiet, dark sleep tonight.' },
+        'Calm Mind': { ic: '🌬️', pic: 'Slow Breath', txt: 'Breathe in for 4 seconds and breathe out slowly for 6 seconds, 3 times.' },
+        'Direction': { ic: '📝', pic: 'One Small Step', txt: 'Ignore the noise and pick just one helpful thing to finish today.' },
+        'Community': { ic: '💬', pic: 'Warm Hello', txt: 'Share a warm smile, a meal, or a kind check-in with one neighbor.' }
+      };
+      const third = {
+        ic: '❤️',
+        pic: 'Ask For Help',
+        txt: 'No one has to do life alone—ask one kind person to walk with you today.'
+      };
+      return [firstByWho[who], secondByWhat[what], third];
+    }
+
+    function renderStep2() {
+      const steps = getTailoredSteps(state.needWho, state.needWhat);
+      return `
+        <div class="step-header">
+          <span class="step-kicker">Step 2 of 5</span>
+          <h1>🧭 Your Needs</h1>
+        </div>
+
+        <section class="card">
+          <h2>1. Who needs help?</h2>
+          <div class="pill-grid">
+            ${WHO_OPTS.map(o => `
+              <button class="pill-btn ${state.needWho === o.id ? 'active' : ''}" onclick="setNeed('needWho','${o.id}')">
+                <span class="pill-emoji">${o.ic}</span>
+                <span>${o.lbl}</span>
+              </button>
+            `).join('')}
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>2. What is needed most?</h2>
+          <div class="pill-grid">
+            ${WHAT_OPTS.map(o => `
+              <button class="pill-btn ${state.needWhat === o.id ? 'active' : ''}" onclick="setNeed('needWhat','${o.id}')">
+                <span class="pill-emoji">${o.ic}</span>
+                <span>${o.lbl}</span>
+              </button>
+            `).join('')}
+          </div>
+        </section>
+
+        <section class="result-box">
+          <h2>3 Simple Things To Do Today</h2>
+          ${steps.map(st => `
+            <div class="result-item">
+              <span class="result-item-icon">${st.ic}</span>
+              <div>
+                <p class="long-text" style="color:var(--ink);">${st.txt}</p>
+                <p class="pic-only">${st.pic}</p>
+              </div>
+            </div>
+          `).join('')}
+        </section>
+
+        <nav class="step-nav">
+          <button class="btn-outline" onclick="goScreen(1)">← Back</button>
+          <button class="btn-primary" onclick="goScreen(3)">Next →</button>
+        </nav>
+      `;
+    }
+
+    function setNeed(key, val) {
+      state[key] = val;
+      saveState();
+      playChime(480);
+      render();
+    }
+
+    /* =========================================================================
+       STEP 3: 🏡 BODY & HOME (SVG SUNLIT HOME + ACT EARLY CARDS)
+       ========================================================================= */
+    const HOME_TOGGLES = [
+      { id: 'sun', ic: '☀️', lbl: 'Open Sunlight', freq: 523.25, tip: 'Morning sunlight wakes up your body and lifts your mood.' },
+      { id: 'food', ic: '🍉', lbl: 'Fresh Plant Food', freq: 587.33, tip: 'Fresh fruits, greens, and clean water keep your body strong.' },
+      { id: 'play', ic: '🎶', lbl: 'Music & Play', freq: 659.25, tip: 'Daily music, movement, and laughter melt away stress.' },
+      { id: 'rest', ic: '😴', lbl: 'Good Sleep', freq: 440.00, tip: 'Deep, quiet sleep repairs your mind and body every night.' }
+    ];
+
+    const EARLY_CARDS = [
+      { id: 'e1', ic: '👴', title: 'Aging Body', sign: 'Early sign: stiffness & loneliness', fix: 'Simple fix: daily walk, soft fresh food, and a daily check-in.' },
+      { id: 'e2', ic: '👶', title: 'Growing Child', sign: 'Early sign: too much screen time', fix: 'Simple fix: morning sunlight, outdoor play, and patient listening.' },
+      { id: 'e3', ic: '🧑', title: 'Lost Teen', sign: 'Early sign: chasing likes or intoxication', fix: 'Simple fix: a real skill to build and a trusted mentor.' },
+      { id: 'e4', ic: '🌱', title: 'Soil & Water', sign: 'Early sign: waste & plastic everywhere', fix: 'Simple fix: plant trees, repair items, and reduce waste.' }
+    ];
+
+    function renderStep3() {
+      const has = id => state.homeOn.includes(id);
+      return `
+        <div class="step-header">
+          <span class="step-kicker">Step 3 of 5</span>
+          <h1>🏡 Body & Home</h1>
+        </div>
+
+        <section class="card">
+          <h2>Build a Healthy Day</h2>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 320 150" width="100%" height="auto" aria-label="Simple sunlit home illustration">
+              <!-- Sky -->
+              <rect width="320" height="150" rx="10" fill="${has('sun') ? '#FFF8E7' : '#EFECE6'}" />
+              <!-- Sun -->
+              <circle cx="48" cy="34" r="${has('sun') ? 18 : 11}" fill="${has('sun') ? '#E8A838' : '#C9C4BA'}" />
+              ${has('sun') ? '<line x1="70" y1="44" x2="115" y2="75" stroke="#E8A838" stroke-width="2.5" stroke-dasharray="4 4"/>' : ''}
+              <!-- Ground -->
+              <rect x="0" y="114" width="320" height="36" fill="${has('food') ? '#D7EBD9' : '#E2DED5'}" />
+              <!-- House -->
+              <path d="M100 114 L100 62 L160 32 L220 62 L220 114 Z" fill="#FFFFFF" stroke="#2A6F4E" stroke-width="2.5" />
+              <!-- Rest Bed Window inside House -->
+              <rect x="134" y="74" width="52" height="28" rx="4" fill="${has('rest') ? '#2A6F4E' : '#E5E0D8'}" />
+              <text x="160" y="92" text-anchor="middle" fill="${has('rest') ? '#FFFFFF' : '#525C56'}" font-size="11" font-family="sans-serif" font-weight="bold">😴 Rest</text>
+              <!-- Garden (Left) -->
+              <circle cx="52" cy="94" r="16" fill="${has('food') ? '#2A6F4E' : '#C9C4BA'}" />
+              <circle cx="46" cy="88" r="3.5" fill="${has('food') ? '#E06D53' : '#9E998F'}" />
+              <circle cx="58" cy="92" r="3.5" fill="${has('food') ? '#E06D53' : '#9E998F'}" />
+              <text x="52" y="132" text-anchor="middle" fill="#1E2421" font-size="10" font-family="sans-serif" font-weight="bold">🍉 Garden</text>
+              <!-- Play Space (Right) -->
+              <circle cx="268" cy="96" r="14" fill="${has('play') ? '#C6862A' : '#C9C4BA'}" />
+              <text x="268" y="100" text-anchor="middle" fill="#FFFFFF" font-size="12">🎶</text>
+              <text x="268" y="132" text-anchor="middle" fill="#1E2421" font-size="10" font-family="sans-serif" font-weight="bold">Play Space</text>
+            </svg>
+          </div>
+
+          <div class="tip-banner">
+            <span class="long-text">${state.homeTip}</span>
+            <span class="pic-only">Tap icons to light up home</span>
+          </div>
+
+          <div class="pill-grid">
+            ${HOME_TOGGLES.map(t => `
+              <button class="pill-btn ${has(t.id) ? 'active' : ''}" onclick="toggleHomePart('${t.id}')">
+                <span class="pill-emoji">${t.ic}</span>
+                <span>${t.lbl}</span>
+              </button>
+            `).join('')}
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Act Early (Before Problems Grow)</h2>
+          <p class="long-text">Tap any card to see the simple fix.</p>
+          ${EARLY_CARDS.map(c => {
+            const flipped = state.earlyFlipped.includes(c.id);
+            return `
+              <button class="flip-card ${flipped ? 'flipped' : ''}" onclick="toggleEarly('${c.id}')">
+                <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+                  <strong style="font-size:1rem;">${c.ic} ${c.title}</strong>
+                  <span style="font-size:0.85rem; font-weight:800; color:var(--primary);">${flipped ? '✓ Fix' : 'Tap'}</span>
+                </div>
+                <p class="long-text" style="color:var(--ink);">${flipped ? c.fix : c.sign}</p>
+                <p class="pic-only">${flipped ? '🌿 Act Early' : '👀 Notice Sign'}</p>
+              </button>
+            `;
+          }).join('')}
+        </section>
+
+        <nav class="step-nav">
+          <button class="btn-outline" onclick="goScreen(2)">← Back</button>
+          <button class="btn-primary" onclick="goScreen(4)">Next →</button>
+        </nav>
+      `;
+    }
+
+    function toggleHomePart(id) {
+      const item = HOME_TOGGLES.find(x => x.id === id);
+      if (state.homeOn.includes(id)) {
+        state.homeOn = state.homeOn.filter(x => x !== id);
+      } else {
+        state.homeOn.push(id);
+        playChime(item.freq);
+      }
+      state.homeTip = item.tip;
+      saveState();
+      render();
+    }
+
+    function toggleEarly(id) {
+      if (state.earlyFlipped.includes(id)) {
+        state.earlyFlipped = state.earlyFlipped.filter(x => x !== id);
+      } else {
+        state.earlyFlipped.push(id);
+        playChime(520);
+      }
+      saveState();
+      render();
+    }
+
+    /* =========================================================================
+       STEP 4: ❤️ MIND & TECH (SIMPLE CHOICES + 1 CLEAR PRIORITY SLIDER)
+       ========================================================================= */
+    const EXTRA_CARDS = [
+      { id: 'x1', title: '😨 When Fear Hits', bad: 'Hoard & push others away', good: 'Breathe & share calmly' },
+      { id: 'x2', title: '💰 When You Get Extra', bad: 'Keep all of it to feel big', good: 'Save safely & help the weak' },
+      { id: 'x3', title: '📱 With New Tech & AI', bad: 'Chase likes & show off', good: 'Make life easier for elders & sick' }
+    ];
+
+    function renderStep4() {
+      const val = state.techSlider;
+      let worldIcons = '📱 🎰 👑';
+      let worldText = 'Most tech goes to distraction, intoxication, and fake status.';
+      if (val >= 70) {
+        worldIcons = '👴 ♿ 🩺 🌿';
+        worldText = 'Tech protects elders, supports the disabled, and heals the sick.';
+      } else if (val >= 35) {
+        worldIcons = '⚖️ 📱 🩺';
+        worldText = 'Tech is split between distraction and helping people in need.';
+      }
+
+      return `
+        <div class="step-header">
+          <span class="step-kicker">Step 4 of 5</span>
+          <h1>❤️ Mind & Tech</h1>
+        </div>
+
+        <section class="card">
+          <h2>When We Get Extra (Tech, AI, Money)</h2>
+          ${EXTRA_CARDS.map(c => {
+            const pick = state.extraChoice[c.id];
+            return `
+              <div style="display:flex; flex-direction:column; gap:8px; padding-bottom:10px; border-bottom:1px solid var(--border);">
+                <strong>${c.title}</strong>
+                <div class="choice-row">
+                  <button class="choice-btn ${pick === 'bad' ? 'picked-warn' : ''}" onclick="pickExtra('${c.id}','bad')">${c.bad}</button>
+                  <button class="choice-btn ${pick === 'good' ? 'picked-good' : ''}" onclick="pickExtra('${c.id}','good')">${c.good}</button>
+                </div>
+                ${pick ? `
+                  <div class="feedback-badge ${pick === 'good' ? 'feedback-good' : 'feedback-warn'}">
+                    ${pick === 'good' ? '🌿 Brings Peace' : '⚠️ Creates Harm'}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </section>
+
+        <section class="card">
+          <h2>Where Should Tech Go?</h2>
+          <div class="meter-box">
+            <div style="font-size:1.8rem;">${worldIcons}</div>
+            <strong style="color:var(--primary);">${val}% Care Priority</strong>
+            <p class="long-text">${worldText}</p>
+          </div>
+          <input type="range" min="0" max="100" value="${val}" aria-label="Tech Priority Slider" oninput="updateTechSlider(this.value)" />
+          <div class="slider-labels">
+            <span>0% Distraction & Fake Prestige</span>
+            <span style="text-align:right;">100% Care for Elders, Disabled & Sick</span>
+          </div>
+        </section>
+
+        <nav class="step-nav">
+          <button class="btn-outline" onclick="goScreen(3)">← Back</button>
+          <button class="btn-primary" onclick="goScreen(5)">Next →</button>
+        </nav>
+      `;
+    }
+
+    function pickExtra(id, choice) {
+      state.extraChoice[id] = choice;
+      saveState();
+      playChime(choice === 'good' ? 587 : 260);
+      render();
+    }
+
+    function updateTechSlider(val) {
+      state.techSlider = Number(val);
+      saveState();
+      render();
+    }
+
+    /* =========================================================================
+       STEP 5: 🤝 CARE & SHARE (HEAL HABITS + VISUAL CHAIN OF CARE)
+       ========================================================================= */
+    const HEAL_SWITCHES = [
+      { id: 'h1', oldTxt: '😠 Cruelty & Pollution', newTxt: '🌿 Kindness & Clean Habits' },
+      { id: 'h2', oldTxt: '🎆 Noisy Waste Festivals', newTxt: '🎶 Joyful Music & Shared Fresh Food' },
+      { id: 'h3', oldTxt: '⛓️ Only Punish Mistakes', newTxt: '🩹 Heal, Teach & Guide Back' },
+      { id: 'h4', oldTxt: '👑 Fake Social Status', newTxt: '🤝 Quiet Care & Helping Others' }
+    ];
+
+    const CHAIN_COUNTS = [1, 2, 4, 8, 16, 'Everyone'];
+
+    function renderStep5() {
+      const count = CHAIN_COUNTS[state.chainStep];
+      let peopleHTML = '';
+      if (count === 'Everyone') {
+        peopleHTML = '<span class="person-dot">🌍</span><span class="person-dot">😊</span><span class="person-dot">🤝</span><span class="person-dot">❤️</span>';
+      } else {
+        for (let i = 0; i < count; i++) {
+          peopleHTML += '<span class="person-dot">😊</span>';
+        }
+      }
+
+      return `
+        <div class="step-header">
+          <span class="step-kicker">Step 5 of 5</span>
+          <h1>🤝 Care & Share</h1>
+        </div>
+
+        <section class="card">
+          <h2>Turn Harm into Healing</h2>
+          <p class="long-text">Tap each old habit to turn it into a gentle one.</p>
+          ${HEAL_SWITCHES.map(sw => {
+            const on = state.healedSwitches.includes(sw.id);
+            return `
+              <button class="switch-btn ${on ? 'healed' : ''}" onclick="toggleHeal('${sw.id}')">
+                <span>${on ? sw.newTxt : sw.oldTxt}</span>
+                <span>${on ? '✓' : '➔'}</span>
+              </button>
+            `;
+          }).join('')}
+        </section>
+
+        <section class="card">
+          <h2>The Chain of Care</h2>
+          <p class="long-text">When you help one person, they can help the next.</p>
+          <div style="text-align:center; font-weight:800; color:var(--primary); font-size:1.05rem;">
+            ${count === 'Everyone' ? '🌍 Everyone Reached!' : `${count} ${count === 1 ? 'Person' : 'People'} Helped`}
+          </div>
+          <div class="chain-box">${peopleHTML}</div>
+          <button class="btn-accent" onclick="growChain()">
+            ${state.chainStep < CHAIN_COUNTS.length - 1 ? '+ Help One More Person' : '↺ Start Chain Again'}
+          </button>
+        </section>
+
+        <section class="card" style="background:var(--primary-light); border-color:var(--primary); text-align:center;">
+          <p class="long-text" style="color:var(--ink); font-weight:700;">Every person is learning Earth step by step. Start with one kind action today.</p>
+          <p class="pic-only">🌍 One Kind Action Today</p>
+        </section>
+
+        <nav class="step-nav">
+          <button class="btn-outline" onclick="goScreen(4)">← Back</button>
+          <button class="btn-primary" onclick="goScreen(0)">🏠 Back to Start</button>
+        </nav>
+      `;
+    }
+
+    function toggleHeal(id) {
+      if (state.healedSwitches.includes(id)) {
+        state.healedSwitches = state.healedSwitches.filter(x => x !== id);
+      } else {
+        state.healedSwitches.push(id);
+        playChime(554);
+      }
+      saveState();
+      render();
+    }
+
+    function growChain() {
+      state.chainStep = (state.chainStep + 1) % CHAIN_COUNTS.length;
+      saveState();
+      playChime(440 + state.chainStep * 55);
+      render();
+    }
+
+    /* =========================================================================
+       MAIN RENDER LOOP
+       ========================================================================= */
+    function render() {
+      const mount = document.getElementById('app');
+      switch (state.screen) {
+        case 1: mount.innerHTML = renderStep1(); break;
+        case 2: mount.innerHTML = renderStep2(); break;
+        case 3: mount.innerHTML = renderStep3(); break;
+        case 4: mount.innerHTML = renderStep4(); break;
+        case 5: mount.innerHTML = renderStep5(); break;
+        default: mount.innerHTML = renderHome(); break;
+      }
+    }
+
+    window.onload = function () {
+      applyModes();
+      render();
+    };
+  </script>
+</body>
+</html>
